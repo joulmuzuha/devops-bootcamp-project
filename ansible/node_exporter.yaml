@@ -1,0 +1,14 @@
+---
+- name: Deploy Node Exporter on Web Server
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Run Node Exporter container
+      community.docker.docker_container:
+        name: node_exporter
+        image: prom/node-exporter:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "9100:9100"

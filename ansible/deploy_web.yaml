@@ -1,0 +1,19 @@
+---
+- hosts: web
+  become: true
+  tasks:
+    - name: Login to AWS ECR
+      shell: |
+        aws ecr get-login-password --region ap-southeast-1 \
+        | docker login --username AWS --password-stdin 930030326101.dkr.ecr.ap-southeast-1.amazonaws.com
+
+    - name: Pull application image
+      shell: |
+        docker pull 930030326101.dkr.ecr.ap-southeast-1.amazonaws.com/devops-bootcamp/final-project-zulfadhly:latest
+
+    - name: Run container
+      shell: |
+        docker run -d --restart unless-stopped \
+        -p 80:80 \
+        --name webapp \
+        930030326101.dkr.ecr.ap-southeast-1.amazonaws.com/devops-bootcamp/final-project-zulfadhly:latest

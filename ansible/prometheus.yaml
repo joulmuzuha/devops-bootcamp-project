@@ -1,0 +1,32 @@
+---
+- name: Deploy Prometheus
+  hosts: monitoring
+  become: true
+
+  tasks:
+    - name: Create Prometheus config directory
+      file:
+        path: /home/ubuntu/prometheus
+        state: directory
+
+    - name: Upload Prometheus config
+      copy:
+        dest: /home/ubuntu/prometheus/prometheus.yml
+        content: |
+          global:
+            scrape_interval: 15s
+          scrape_configs:
+            - job_name: 'web'
+              static_configs:
+                - targets: ['10.0.0.5:9100']
+
+    - name: Run Prometheus container
+      community.docker.docker_container:
+        name: prometheus
+        image: prom/prometheus:latest
+        state: started
+        restart_policy: always
+        volumes:
+          - /home/ubuntu/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+        ports:
+          - "9090:9090"

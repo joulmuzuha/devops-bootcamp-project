@@ -1,0 +1,17 @@
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.lock.hcl
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+
+# OS/IDE (optional)
+.DS_Store
+.vscode/
+.idea/

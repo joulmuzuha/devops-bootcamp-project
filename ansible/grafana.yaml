@@ -1,0 +1,14 @@
+---
+- name: Deploy Grafana
+  hosts: monitoring
+  become: true
+
+  tasks:
+    - name: Run Grafana container
+      community.docker.docker_container:
+        name: grafana
+        image: grafana/grafana:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "3000:3000"
